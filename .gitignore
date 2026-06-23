@@ -1,0 +1,13 @@
+# Vercel
+.vercel
+
+# Local Claude Code preview config (tooling only, not needed to deploy)
+.claude/
+
+# Dependencies (none today, but good hygiene)
+node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- mark JS as available so scroll-animated content is only hidden when JS can reveal it -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+  ════════════════════════════════════════════════════════════════════
+    پاسخگو — صفحهٔ فرود  (پیش از انتشار این مقادیر را جایگزین کنید)
+  ════════════════════════════════════════════════════════════════════
+    لینک‌ها (در سراسر فایل با Find/Replace جایگزین شوند):
+      TELEGRAM_LINK     →  مثلاً  https://t.me/your_username
+      INSTAGRAM_LINK    →  مثلاً  https://instagram.com/your_page
+      WHATSAPP_LINK     →  مثلاً  https://wa.me/98XXXXXXXXXX
+      EMAIL_PLACEHOLDER →  مثلاً  hello@pasokhgoo.ir
+
+    قیمت‌ها (در همین فایل، بخش «قیمت»):
+      پایه     ۲٬۹۰۰٬۰۰۰ تومان/ماه
+      حرفه‌ای   ۶٬۹۰۰٬۰۰۰ تومان/ماه
+      فروشگاه  ۱۴٬۹۰۰٬۰۰۰ تومان/ماه
+
+    لوگو: فایل  logo.png  باید کنار همین  index.html  قرار بگیرد.
+  ════════════════════════════════════════════════════════════════════
+  -->
+
+  <title>پاسخگو | پاسخگوی هوش مصنوعی فارسی برای فروشگاه‌های اینترنتی</title>
+  <meta name="description" content="پاسخگو، دستیار هوش مصنوعی فارسی فروشگاه شماست: به سؤال مشتری دربارهٔ قیمت، موجودی و سایز جواب می‌دهد، سفارش را پیگیری می‌کند و محصول پیشنهاد می‌دهد — ۲۴ ساعته روی اینستاگرام، تلگرام، واتساپ، بله و وب. ۱۴ روز رایگان." />
+  <meta name="theme-color" content="#FAF8F5" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="پاسخگو | پاسخگوی هوش مصنوعی فارسی برای فروشگاه‌ها" />
+  <meta property="og:description" content="دایرکت فروشگاهت را بسپار به هوش مصنوعی. جواب خودکار، پیگیری سفارش و پیشنهاد محصول — ۲۴ ساعته. ۱۴ روز رایگان امتحان کن." />
+  <meta property="og:image" content="./logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="پاسخگو | پاسخگوی هوش مصنوعی فارسی" />
+  <meta name="twitter:description" content="جواب خودکار دایرکت، پیگیری سفارش و پیشنهاد محصول — ۲۴ ساعته. ۱۴ روز رایگان." />
+  <meta name="twitter:image" content="./logo.png" />
+
+  <!-- Favicon = logo -->
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+
+  <!-- Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- non-render-blocking: page paints instantly in the fallback font, then swaps to Vazirmatn (good for slow/VPN connections) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" /></noscript>
+
+  <style>
+    :root{
+      --bg:#FAF8F5;
+      --plum:#1E1633;
+      --text:#1E1633;
+      --muted:rgba(30,22,51,.64);
+      --muted-light:rgba(255,255,255,.74);
+      --card:#FFFFFF;
+      --line:rgba(30,22,51,.08);
+      --saffron:#FFB02E;
+      --grad:linear-gradient(135deg,#7B3FE4,#E63DA6,#FF8A3D);
+      --grad-soft:linear-gradient(135deg,rgba(123,63,228,.12),rgba(230,61,166,.12),rgba(255,138,61,.12));
+      --radius:24px;
+      --radius-sm:16px;
+      --radius-lg:30px;
+      --shadow:0 18px 50px -22px rgba(30,22,51,.30);
+      --shadow-sm:0 6px 22px -12px rgba(30,22,51,.22);
+      --maxw:1140px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+    body{
+      font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.85;
+      font-size:17px;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    h1,h2,h3{line-height:1.4;font-weight:800;letter-spacing:-.01em}
+    p{color:var(--muted)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    ul{list-style:none}
+
+    /* ---- layout helpers ---- */
+    .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+    .section{padding-block:clamp(56px,9vw,108px)}
+    .section-head{max-width:680px;margin-inline:auto;text-align:center;margin-bottom:clamp(34px,5vw,58px)}
+    .eyebrow{
+      display:inline-block;font-weight:700;font-size:14px;
+      padding:7px 16px;border-radius:100px;margin-bottom:18px;
+      background:var(--grad-soft);color:#7B3FE4;
+    }
+    .section-head h2{font-size:clamp(26px,4.4vw,42px)}
+    .section-head p{font-size:clamp(16px,2vw,19px);margin-top:14px}
+    .gradient-text{
+      background:var(--grad);-webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:transparent;
+    }
+
+    /* ---- buttons ---- */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      font-family:inherit;font-weight:700;font-size:16.5px;cursor:pointer;
+      padding:15px 28px;border-radius:100px;border:0;
+      transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+      white-space:nowrap;
+    }
+    .btn-gradient{
+      background:var(--grad);color:#fff;
+      box-shadow:0 12px 30px -10px rgba(230,61,166,.55);
+    }
+    .btn-gradient:hover{transform:translateY(-2px);box-shadow:0 18px 38px -10px rgba(230,61,166,.62)}
+    .btn-secondary{
+      background:transparent;color:var(--plum);
+      border:1.6px solid rgba(30,22,51,.16);
+    }
+    .btn-secondary:hover{transform:translateY(-2px);border-color:rgba(30,22,51,.34);background:rgba(30,22,51,.03)}
+    .btn-light{background:#fff;color:var(--plum)}
+    .btn-light:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(0,0,0,.4)}
+    .btn-sm{padding:11px 20px;font-size:15px}
+
+    :focus-visible{outline:3px solid #7B3FE4;outline-offset:3px;border-radius:6px}
+
+    /* ---- header ---- */
+    header.site{
+      position:sticky;top:0;z-index:60;
+      background:rgba(250,248,245,.78);
+      backdrop-filter:saturate(160%) blur(14px);
+      -webkit-backdrop-filter:saturate(160%) blur(14px);
+      border-bottom:1px solid transparent;
+      transition:box-shadow .25s ease,border-color .25s ease,background .25s ease;
+    }
+    header.site.scrolled{box-shadow:0 8px 26px -18px rgba(30,22,51,.4);border-color:var(--line)}
+    .nav{display:flex;align-items:center;gap:20px;height:72px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px}
+    .brand img{width:40px;height:40px;border-radius:11px}
+    .nav-links{display:none;gap:30px;margin-inline-start:auto;font-weight:600;font-size:16px}
+    .nav-links a{color:var(--muted);transition:color .15s ease;position:relative}
+    .nav-links a:hover{color:var(--plum)}
+    .nav .nav-cta{margin-inline-start:auto}
+    .nav-links + .nav-cta{margin-inline-start:0}
+
+    /* ---- hero ---- */
+    .hero{position:relative;padding-top:clamp(34px,6vw,68px);padding-bottom:clamp(44px,7vw,84px);overflow:hidden}
+    .hero::before{
+      content:"";position:absolute;inset:0;z-index:-1;
+      background:
+        radial-gradient(60% 50% at 88% 0%,rgba(255,138,61,.16),transparent 60%),
+        radial-gradient(55% 55% at 8% 12%,rgba(123,63,228,.16),transparent 60%);
+      pointer-events:none;
+    }
+    .hero-grid{display:grid;gap:clamp(36px,5vw,56px);align-items:center}
+    .hero-copy h1{font-size:clamp(31px,6.6vw,56px);font-weight:900;line-height:1.28}
+    .hero-copy .sub{font-size:clamp(16.5px,2.3vw,20px);margin-top:20px;max-width:560px}
+    .hero-pill{
+      display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;
+      padding:8px 16px;border-radius:100px;margin-bottom:22px;
+      background:#fff;box-shadow:var(--shadow-sm);color:var(--plum);
+    }
+    .hero-pill .dot{width:9px;height:9px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+    .hero-trust{margin-top:22px;font-size:14.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .hero-trust svg{flex:0 0 auto}
+
+    /* ---- chat mock ---- */
+    .chat{
+      background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow);
+      padding:16px;max-width:430px;margin-inline:auto;width:100%;
+      border:1px solid var(--line);
+    }
+    .chat-top{display:flex;align-items:center;gap:11px;padding:6px 6px 14px;border-bottom:1px solid var(--line)}
+    .chat-ava{width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;flex:0 0 auto}
+    .chat-top .name{font-weight:700;font-size:16px}
+    .chat-top .status{font-size:12.5px;color:#22C55E;font-weight:600}
+    .chat-body{padding:18px 6px 8px;display:flex;flex-direction:column;gap:14px}
+    .msg{max-width:84%;padding:12px 16px;font-size:15.5px;line-height:1.8;border-radius:20px;position:relative}
+    .msg.in{align-self:flex-start;background:#F1EEF6;color:var(--plum);border-bottom-right-radius:6px}
+    .msg.out{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-left-radius:6px;box-shadow:0 10px 24px -12px rgba(230,61,166,.6)}
+    .msg .who{display:block;font-size:11.5px;font-weight:700;opacity:.7;margin-bottom:3px}
+    .typing{align-self:flex-end;background:var(--grad);padding:15px 18px;border-radius:20px;border-bottom-left-radius:6px;display:none}
+    .typing span{display:inline-block;width:8px;height:8px;margin:0 2px;border-radius:50%;background:rgba(255,255,255,.9);animation:blink 1.3s infinite}
+    .typing span:nth-child(2){animation-delay:.18s}
+    .typing span:nth-child(3){animation-delay:.36s}
+    @keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+    /* ---- cards / grids ---- */
+    .grid{display:grid;gap:22px}
+    .grid-2{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr}
+    .grid-4{grid-template-columns:1fr}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:28px;box-shadow:var(--shadow-sm);transition:transform .22s ease,box-shadow .22s ease;
+      height:100%;
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .card h3{font-size:19.5px;margin-bottom:10px}
+    .card p{font-size:15.5px}
+    .icon-badge{
+      width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;
+      background:var(--grad-soft);color:#7B3FE4;
+    }
+    .icon-badge svg{width:27px;height:27px}
+
+    /* ---- problem ---- */
+    .problem .card{background:#fff}
+    .problem .icon-badge{background:rgba(230,61,166,.10);color:#E63DA6}
+
+    /* ---- channels ---- */
+    .channels-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+    .badge{
+      display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;
+      padding:13px 22px;border-radius:100px;background:#fff;border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);transition:transform .18s ease;
+    }
+    .badge:hover{transform:translateY(-3px)}
+    .badge svg{width:21px;height:21px}
+
+    /* ---- dark section (how it works) ---- */
+    .dark{background:var(--plum);color:#fff;border-radius:36px;margin-inline:14px}
+    .dark .section-head h2{color:#fff}
+    .dark .section-head p,.dark p{color:var(--muted-light)}
+    .dark .eyebrow{background:rgba(255,255,255,.10);color:#fff}
+    .steps{display:grid;gap:22px;grid-template-columns:1fr;counter-reset:step}
+    .step{
+      background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);padding:30px 26px;position:relative;
+    }
+    .step .num{
+      width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+      font-weight:900;font-size:23px;color:#fff;background:var(--grad);margin-bottom:18px;
+    }
+    .step h3{color:#fff;font-size:19px;margin-bottom:8px}
+
+    /* ---- who / trust checklists ---- */
+    .check-list{display:grid;gap:16px;max-width:760px;margin-inline:auto}
+    .check{
+      display:flex;align-items:flex-start;gap:14px;background:#fff;
+      border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px 22px;box-shadow:var(--shadow-sm);
+    }
+    .check .tick{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin-top:2px}
+    .check .tick svg{width:16px;height:16px;color:#fff}
+    .check .ct strong{display:block;font-size:17px;font-weight:700;color:var(--plum)}
+    .check .ct span{font-size:15px;color:var(--muted)}
+
+    /* ---- pricing ---- */
+    .pricing-grid{display:grid;gap:24px;grid-template-columns:1fr;align-items:stretch}
+    .tier{
+      background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
+      padding:32px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);position:relative;
+    }
+    .tier.featured{
+      border-color:transparent;
+      box-shadow:var(--shadow),0 0 0 2.5px transparent;
+      background:
+        linear-gradient(#fff,#fff) padding-box,
+        var(--grad) border-box;
+      border:2.5px solid transparent;
+      transform:none;
+    }
+    .tier .tag{
+      position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);
+      background:var(--grad);color:#fff;font-weight:700;font-size:13px;padding:6px 16px;border-radius:100px;
+      box-shadow:0 8px 20px -8px rgba(230,61,166,.6);white-space:nowrap;
+    }
+    .tier h3{font-size:21px;margin-bottom:6px}
+    .tier .desc{font-size:14.5px;color:var(--muted);min-height:44px}
+    .tier .price{font-size:34px;font-weight:900;color:var(--plum);margin:18px 0 2px;line-height:1.2}
+    .tier .price small{font-size:15px;font-weight:600;color:var(--muted)}
+    .tier .price .free{font-size:18px}
+    .tier ul{display:grid;gap:11px;margin:20px 0 26px}
+    .tier ul li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--text)}
+    .tier ul li svg{flex:0 0 auto;width:18px;height:18px;color:#7B3FE4;margin-top:5px}
+    .tier .btn{margin-top:auto;width:100%}
+    .pricing-note{text-align:center;margin-top:28px;font-weight:600;color:var(--muted)}
+
+    /* ---- faq ---- */
+    .faq{max-width:780px;margin-inline:auto;display:grid;gap:14px}
+    .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-sm)}
+    .faq-q{
+      width:100%;background:none;border:0;font-family:inherit;cursor:pointer;text-align:start;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:20px 22px;font-size:17px;font-weight:700;color:var(--plum);
+    }
+    .faq-q .chev{flex:0 0 auto;transition:transform .3s ease;color:#7B3FE4}
+    .faq-q[aria-expanded="true"] .chev{transform:rotate(180deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .faq-a .inner{padding:0 22px 22px;font-size:15.5px;color:var(--muted);line-height:1.95}
+
+    /* ---- final cta band ---- */
+    .cta-band{
+      margin-inline:14px;border-radius:36px;padding:clamp(44px,7vw,72px) 24px;text-align:center;
+      background:var(--grad);color:#fff;position:relative;overflow:hidden;
+    }
+    .cta-band h2{font-size:clamp(26px,4.6vw,42px);color:#fff}
+    .cta-band p{color:rgba(255,255,255,.92);font-size:clamp(16px,2vw,19px);margin:14px auto 28px;max-width:560px}
+    .cta-band .btn-light{font-size:18px;padding:17px 36px}
+
+    /* ---- footer ---- */
+    footer.site{background:var(--plum);color:#fff;padding:clamp(48px,7vw,72px) 0 28px;margin-top:clamp(56px,8vw,90px)}
+    .foot-grid{display:grid;gap:30px;grid-template-columns:1fr}
+    .foot-brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px}
+    .foot-brand img{width:42px;height:42px;border-radius:12px}
+    .foot-col p{color:var(--muted-light);font-size:15.5px;margin-top:14px;max-width:360px}
+    .foot-col h4{font-size:16px;margin-bottom:16px;font-weight:700}
+    .foot-links{display:grid;gap:12px}
+    .foot-links a{display:inline-flex;align-items:center;gap:10px;color:var(--muted-light);font-size:15.5px;transition:color .15s ease;width:fit-content}
+    .foot-links a:hover{color:#fff}
+    .foot-links svg{width:19px;height:19px;flex:0 0 auto}
+    .foot-bottom{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:center;color:var(--muted-light);font-size:14px}
+
+    /* ---- reveal animation (progressive enhancement: hidden only when JS is active, so it can never blank out) ---- */
+    .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+    .js .reveal.in{opacity:1;transform:none}
+
+    /* ---- responsive ---- */
+    @media(min-width:640px){
+      .grid-2{grid-template-columns:1fr 1fr}
+      .grid-4{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:repeat(3,1fr)}
+      .pricing-grid{grid-template-columns:repeat(3,1fr)}
+      .foot-grid{grid-template-columns:1.6fr 1fr}
+    }
+    @media(min-width:900px){
+      .nav-links{display:flex}
+      .hero-grid{grid-template-columns:1.05fr .95fr}
+      .hero-copy{text-align:start}
+      .grid-3{grid-template-columns:repeat(3,1fr)}
+      .grid-4{grid-template-columns:repeat(4,1fr)}
+      .foot-grid{grid-template-columns:2fr 1fr 1fr}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{opacity:1!important;transform:none!important;transition:none!important}
+      .typing span{animation:none}
+      *{transition-duration:.001ms!important;animation-duration:.001ms!important}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="پاسخگو — صفحهٔ اصلی">
+        <img src="./logo.png" alt="لوگوی پاسخگو" width="40" height="40" />
+        <span>پاسخگو</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="#features">امکانات</a>
+        <a href="#how">چطور کار می‌کند</a>
+        <a href="#pricing">قیمت</a>
+        <a href="#faq">سؤالات</a>
+      </nav>
+      <a class="btn btn-gradient btn-sm nav-cta" href="TELEGRAM_LINK">۱۴ روز رایگان</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <span class="hero-pill"><span class="dot" aria-hidden="true"></span> همیشه آنلاین، حتی نصف‌شب</span>
+          <h1>دایرکت فروشگاهت را بسپار به <span class="gradient-text">هوش مصنوعی</span></h1>
+          <p class="sub">پاسخگو به سؤال مشتری جواب می‌دهد، سفارش را پیگیری می‌کند و محصول پیشنهاد می‌دهد — ۲۴ ساعته، روی اینستاگرام، تلگرام، واتساپ و وب.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gradient" href="TELEGRAM_LINK">همین حالا رایگان شروع کن</a>
+            <a class="btn btn-secondary" href="#chat-demo">نمونهٔ گفتگو را ببین</a>
+          </div>
+          <p class="hero-trust">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            راه‌اندازی با ماست · بدون نیاز به ثبت‌نام · بدون پرداخت اولیه
+          </p>
+        </div>
+
+        <!-- chat mock -->
+        <div class="reveal" id="chat-demo">
+          <div class="chat" aria-label="نمونهٔ گفتگوی مشتری با ربات پاسخگو">
+            <div class="chat-top">
+              <span class="chat-ava" aria-hidden="true">پ</span>
+              <div>
+                <div class="name">پاسخگو</div>
+                <div class="status">آنلاین · معمولاً فوری پاسخ می‌دهد</div>
+              </div>
+            </div>
+            <div class="chat-body">
+              <div class="msg in">
+                <span class="who">مشتری</span>
+                سلام، این کیف موجوده؟ قیمتش چنده؟
+              </div>
+              <div class="typing" id="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="msg out" id="botReply">
+                <span class="who">پاسخگو</span>
+                سلام! بله موجوده، قیمتش ۲۴۰ هزار تومنه. رنگ مشکی و قهوه‌ای داریم. همین‌جا سفارشتون رو ثبت کنم؟
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="section problem">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">آشنا به‌نظر می‌رسد؟</span>
+          <h2>این‌ها برایت آشناست؟</h2>
+          <p>هر فروشندهٔ آنلاینی این روزها را تجربه کرده — وقت و مشتری، هر دو از دست می‌رود.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            </div>
+            <h3>پیام‌های تکراری بی‌پایان</h3>
+            <p>روزی ده‌ها پیام تکراری دربارهٔ قیمت، موجودی و سایز که باید یکی‌یکی جواب بدهی.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <h3>جواب‌دادن نصف‌شب</h3>
+            <p>جواب‌دادن به دایرکت نصف‌شب و آخر هفته، وقتی باید استراحت کنی.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17a4 4 0 0 0-8 0"/><circle cx="12" cy="7" r="4"/><path d="m19 7 3 3M22 7l-3 3" /></svg>
+            </div>
+            <h3>مشتری‌ای که می‌رود</h3>
+            <p>از دست رفتن مشتری چون دیر جواب گرفته و سراغ فروشگاه بعدی رفته.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">امکانات</span>
+          <h2>یک فروشندهٔ خستگی‌ناپذیر کنار تو</h2>
+          <p>پاسخگو کارهای تکراری را برمی‌دارد تا تو روی رشد فروشگاهت تمرکز کنی.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
+            </div>
+            <h3>جواب خودکار دایرکت و کامنت</h3>
+            <p>سؤال‌های تکراری قیمت، موجودی و سایز را فوری و با لحن طبیعی جواب می‌دهد.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h11l3 4v6h-3"/><path d="M5 17V7"/><path d="M3 17h2"/><circle cx="8" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            </div>
+            <h3>پیگیری لحظه‌ای سفارش</h3>
+            <p>مشتری با کد رهگیری وضعیت سفارشش را همان‌جا می‌گیرد.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.2 8.6 2 9.2l5.5 4.7L5.8 21 12 17.3 18.2 21l-1.7-7.1L22 9.2l-7.2-.6z"/></svg>
+            </div>
+            <h3>پیشنهاد هوشمند محصول</h3>
+            <p>محصول مرتبط پیشنهاد می‌دهد و سبد خرید را بزرگ‌تر می‌کند.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>پاسخگویی ۲۴ ساعته</h3>
+            <p>نصف‌شب و روزهای تعطیل هم بیدار و آماده است.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHANNELS ============ -->
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal" style="margin-bottom:30px">
+          <span class="eyebrow">یکپارچه با کسب‌وکار شما</span>
+          <h2>روی همهٔ کانال‌های شما</h2>
+          <p>هر جا که مشتری پیام می‌دهد، پاسخگو همان‌جا جواب می‌دهد.</p>
+        </div>
+        <div class="channels-row reveal">
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#E63DA6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#E63DA6" stroke="none"/></svg> اینستاگرام</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="#229ED9" stroke="none"><path d="M21.9 4.3 18.5 20c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1 .5l.36-5.1L17.8 6.3c.4-.36-.08-.56-.62-.2L6.3 13.06l-4.98-1.56c-1.08-.34-1.1-1.08.23-1.6L20.5 2.75c.9-.33 1.69.21 1.4 1.55Z"/></svg> تلگرام</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="#25D366" stroke="none"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.93-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.23.64-1.35 1.23-1.86 1.27-.5.05-.97.24-3.27-.68-2.76-1.09-4.5-3.92-4.64-4.1-.13-.18-1.1-1.46-1.1-2.8 0-1.32.7-1.97.94-2.24a1 1 0 0 1 .72-.34h.52c.17 0 .4-.06.62.48.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.36.73-.74.7-.5 1.12.9 1.55 1.8 2.09 3.17 2.78.23.12.37.1.5-.06.14-.16.58-.68.74-.91.16-.23.32-.19.54-.11.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.17 1.22Z"/></svg> واتساپ</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#7B3FE4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> بله</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg> وب‌سایت</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS (dark) ============ -->
+    <section class="section" id="how">
+      <div class="dark">
+        <div class="wrap" style="padding-block:clamp(50px,7vw,86px)">
+          <div class="section-head reveal">
+            <span class="eyebrow">راه‌اندازی سریع</span>
+            <h2>در ۳ قدم ساده</h2>
+            <p>بدون دانش فنی، بدون دردسر. کل کار سخت با ماست.</p>
+          </div>
+          <div class="steps">
+            <div class="step reveal">
+              <div class="num">۱</div>
+              <h3>پیام بده</h3>
+              <p>دایرکت بده و بنویس «تست».</p>
+            </div>
+            <div class="step reveal">
+              <div class="num">۲</div>
+              <h3>ربات را می‌سازیم</h3>
+              <p>کاتالوگ و سؤال‌های پرتکرارت را می‌گیریم و ربات را راه می‌اندازیم.</p>
+            </div>
+            <div class="step reveal">
+              <div class="num">۳</div>
+              <h3>۱۴ روز رایگان</h3>
+              <p>۱۴ روز روی پرکارترین کانالت رایگان کار می‌کند؛ راضی نبودی، هیچ هزینه‌ای نیست.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHO IT'S FOR ============ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">مناسب چه کسانی</span>
+          <h2>برای چه فروشگاه‌هایی است؟</h2>
+          <p>اگر آنلاین می‌فروشی و وقتت صرف جواب‌دادن می‌شود، پاسخگو برای توست.</p>
+        </div>
+        <ul class="check-list">
+          <li class="check reveal">
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="ct"><strong>فروشگاه‌های اینستاگرامی پرپیام</strong><span>پیج‌هایی که روزانه ده‌ها دایرکت و کامنت می‌گیرند.</span></span>
+          </li>
+          <li class="check reveal">
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="ct"><strong>فروشنده‌های دیجی‌کالا و باسلام</strong><span>کسانی که می‌خواهند پاسخ‌گویی و پشتیبانی‌شان همیشه برقرار باشد.</span></span>
+          </li>
+          <li class="check reveal">
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="ct"><strong>هر کسب‌وکاری که آنلاین سفارش می‌گیرد</strong><span>از فروشگاه کوچک تا برند بزرگ، روی هر کانالی.</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ TRUST ============ -->
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">چرا ما</span>
+          <h2>چرا پاسخگو؟</h2>
+          <p>چیزی که پاسخگو را از یک ربات معمولی جدا می‌کند.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10M7 12h6"/><path d="M21 12a9 9 0 1 1-2.5-6.2"/><path d="m17 4 4 1-1 4"/></svg></div>
+            <h3>فارسیِ طبیعی، نه ماشینی</h3>
+            <p>کیفیت بالای فارسی و لحن طبیعی، نه ترجمهٔ ماشینی.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></div>
+            <h3>کانال‌های بومی ایران</h3>
+            <p>ساخته‌شده برای کانال‌های بومی ایران مثل بله و اینستاگرام.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1 0 5.4l-1.4 1.4M9.3 17.7a4 4 0 0 1 0-5.4l1.4-1.4"/><path d="m9 15 6-6"/></svg></div>
+            <h3>راه‌اندازی با ماست</h3>
+            <p>راه‌اندازی با ماست، نه با تو؛ تو فقط نتیجه را می‌بینی.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.4 8 11 4.6-2.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>حریم خصوصی کامل</h3>
+            <p>امکان نصب روی سرور خودت برای حریم خصوصی کامل دادهٔ مشتری‌ها.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">قیمت‌گذاری شفاف</span>
+          <h2>قیمت</h2>
+          <p>یک پلن متناسب با اندازهٔ فروشگاه خودت انتخاب کن.</p>
+        </div>
+        <div class="pricing-grid">
+          <!-- پایه -->
+          <div class="tier reveal">
+            <h3>پایه</h3>
+            <p class="desc">یک کانال، جواب خودکار و پیگیری سفارش</p>
+            <!-- قیمت پلن پایه: -->
+            <div class="price">۲٬۹۰۰٬۰۰۰ <small>تومان/ماه</small></div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> یک کانال دلخواه</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> جواب خودکار دایرکت و کامنت</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> پیگیری سفارش با کد رهگیری</li>
+            </ul>
+            <a class="btn btn-secondary" href="TELEGRAM_LINK">شروع رایگان</a>
+          </div>
+
+          <!-- حرفه‌ای (پیشنهادی) -->
+          <div class="tier featured reveal">
+            <span class="tag">پیشنهاد ما</span>
+            <h3>حرفه‌ای</h3>
+            <p class="desc">سه کانال + پیشنهاد محصول + گزارش‌ها</p>
+            <!-- قیمت پلن حرفه‌ای: -->
+            <div class="price">۶٬۹۰۰٬۰۰۰ <small>تومان/ماه</small></div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> تا سه کانال هم‌زمان</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> پیشنهاد هوشمند محصول</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> گزارش‌های فروش و گفتگو</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> همهٔ امکانات پلن پایه</li>
+            </ul>
+            <a class="btn btn-gradient" href="TELEGRAM_LINK">شروع رایگان</a>
+          </div>
+
+          <!-- فروشگاه -->
+          <div class="tier reveal">
+            <h3>فروشگاه</h3>
+            <p class="desc">همهٔ کانال‌ها + نصب روی سرور خودت + پشتیبانی ویژه</p>
+            <!-- قیمت پلن فروشگاه: -->
+            <div class="price">۱۴٬۹۰۰٬۰۰۰ <small>تومان/ماه</small></div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> همهٔ کانال‌ها بدون محدودیت</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> نصب روی سرور اختصاصی خودت</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> پشتیبانی ویژه و اختصاصی</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> همهٔ امکانات پلن حرفه‌ای</li>
+            </ul>
+            <a class="btn btn-secondary" href="TELEGRAM_LINK">گفتگو با ما</a>
+          </div>
+        </div>
+        <p class="pricing-note reveal">همه با ۱۴ روز تست رایگان شروع می‌شود.</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">پاسخ به ابهام‌ها</span>
+          <h2>سؤال‌های پرتکرار</h2>
+          <p>هر چیزی که پیش از شروع لازم است بدانی.</p>
+        </div>
+        <div class="faq">
+
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>امنیت و حریم خصوصی دادهٔ مشتری‌ها چطور است؟</span>
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a"><div class="inner">دادهٔ مشتری‌های شما محرمانه می‌ماند و فقط برای پاسخ‌دادن به همان گفتگو استفاده می‌شود؛ آن را نمی‌فروشیم و در اختیار کسی نمی‌گذاریم. برای کسب‌وکارهایی که حساسیت بیشتری دارند، امکان نصب ربات روی سرور اختصاصی خودتان هم وجود دارد تا داده‌ها هرگز از مجموعهٔ شما خارج نشود.</div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>کیفیت فارسی ربات چقدر خوب است؟</span>
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a"><div class="inner">پاسخگو مخصوص فارسی ساخته شده، نه ترجمهٔ ماشینی. لحنش طبیعی و خودمانی است، اصطلاح‌های رایج فروش را می‌فهمد و دقیقاً با حال‌وهوای پیج خودتان جواب می‌دهد. لحن و جمله‌های پرتکرار را هم می‌توانید سفارشی کنید.</div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>روی چه کانال‌هایی کار می‌کند؟</span>
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a"><div class="inner">روی اینستاگرام (دایرکت و کامنت)، تلگرام، واتساپ، بله و ویجت چت وب‌سایت. می‌توانید از یک کانال شروع کنید و هر وقت خواستید بقیه را اضافه کنید.</div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>راه‌اندازی چقدر طول می‌کشد؟</span>
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a"><div class="inner">معمولاً در همان روز. شما فقط کاتالوگ و سؤال‌های پرتکرارتان را می‌دهید؛ بقیهٔ کار با ماست. ربات را راه می‌اندازیم و تست می‌کنیم تا کاملاً آمادهٔ پاسخ‌گویی شود.</div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>هزینه‌اش چقدر است؟</span>
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a"><div class="inner">از پلن پایه با ۲٬۹۰۰٬۰۰۰ تومان در ماه شروع می‌شود و بسته به تعداد کانال‌ها و امکانات بالاتر می‌رود. مهم‌تر اینکه اول ۱۴ روز رایگان امتحانش می‌کنید و بعد با خیال راحت تصمیم می‌گیرید.</div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>بعد از ۱۴ روز رایگان چه می‌شود؟</span>
+              <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a"><div class="inner">اگر راضی بودید، یکی از پلن‌ها را انتخاب می‌کنید و ربات بدون وقفه به کارش ادامه می‌دهد. اگر نه، هیچ هزینه‌ای پرداخت نمی‌کنید و هیچ تعهدی ندارید — به همین سادگی.</div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section" style="padding-top:0">
+      <div class="wrap" style="padding-inline:6px">
+        <div class="cta-band reveal">
+          <h2>همین امروز رایگان شروع کن</h2>
+          <p>۱۴ روز پاسخگو را روی پرکارترین کانالت امتحان کن. راضی نبودی، هیچ هزینه‌ای نیست.</p>
+          <a class="btn btn-light" href="TELEGRAM_LINK">شروع رایگان در تلگرام</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <div class="foot-brand">
+            <img src="./logo.png" alt="لوگوی پاسخگو" width="42" height="42" />
+            <span>پاسخگو</span>
+          </div>
+          <p>پاسخگوی هوش مصنوعی فارسی برای فروشگاه‌های اینترنتی — جواب خودکار، پیگیری سفارش و پیشنهاد محصول، ۲۴ ساعته.</p>
+        </div>
+
+        <div class="foot-col">
+          <h4>تماس با ما</h4>
+          <div class="foot-links">
+            <a href="TELEGRAM_LINK">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.5 20c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1 .5l.36-5.1L17.8 6.3c.4-.36-.08-.56-.62-.2L6.3 13.06l-4.98-1.56c-1.08-.34-1.1-1.08.23-1.6L20.5 2.75c.9-.33 1.69.21 1.4 1.55Z"/></svg>
+              تلگرام
+            </a>
+            <a href="INSTAGRAM_LINK">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+              اینستاگرام
+            </a>
+            <a href="WHATSAPP_LINK">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.93-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.23.64-1.35 1.23-1.86 1.27-.5.05-.97.24-3.27-.68-2.76-1.09-4.5-3.92-4.64-4.1-.13-.18-1.1-1.46-1.1-2.8 0-1.32.7-1.97.94-2.24a1 1 0 0 1 .72-.34h.52c.17 0 .4-.06.62.48.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.36.73-.74.7-.5 1.12.9 1.55 1.8 2.09 3.17 2.78.23.12.37.1.5-.06.14-.16.58-.68.74-.91.16-.23.32-.19.54-.11.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.17 1.22Z"/></svg>
+              واتساپ
+            </a>
+            <a href="mailto:EMAIL_PLACEHOLDER">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              ایمیل
+            </a>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h4>دسترسی سریع</h4>
+          <div class="foot-links">
+            <a href="#features">امکانات</a>
+            <a href="#how">چطور کار می‌کند</a>
+            <a href="#pricing">قیمت</a>
+            <a href="#faq">سؤال‌های پرتکرار</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bottom">© ۱۴۰۴ پاسخگو — تمام حقوق محفوظ است.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---- sticky header shadow on scroll ---- */
+      var header = document.querySelector('header.site');
+      function onScroll() {
+        if (window.scrollY > 8) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* ---- reveal on scroll ---- */
+      var reveals = document.querySelectorAll('.reveal');
+      function revealAll() { reveals.forEach(function (el) { el.classList.add('in'); }); }
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealAll();
+      } else {
+        var ioFired = false;
+        var io = new IntersectionObserver(function (entries) {
+          ioFired = true;
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+        // Failsafe: if the observer never reports back (broken/edge-case environment), show all content anyway.
+        window.setTimeout(function () { if (!ioFired) revealAll(); }, 1200);
+      }
+
+      /* ---- FAQ accordion ---- */
+      var faqBtns = document.querySelectorAll('.faq-q');
+      faqBtns.forEach(function (btn) {
+        var panel = btn.nextElementSibling;
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          panel.style.maxHeight = open ? null : (panel.scrollHeight + 'px');
+        });
+      });
+
+      /* ---- hero chat: typing-then-reveal (animation only) ---- */
+      var typing = document.getElementById('typing');
+      var bot = document.getElementById('botReply');
+      if (typing && bot && !reduceMotion) {
+        bot.style.display = 'none';
+        typing.style.display = 'inline-block';
+        window.setTimeout(function () {
+          typing.style.display = 'none';
+          bot.style.display = '';
+        }, 1700);
+      }
+    })();
+  </script>
+
+</body>
+</html>
